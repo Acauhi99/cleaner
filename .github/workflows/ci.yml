@@ -69,11 +69,11 @@ jobs:
           GOARCH: ${{ matrix.arch }}
         run: |
           make build
-          mv bin/docker-cleaner bin/docker-cleaner-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.os == 'windows' && '.exe' || '' }}
+          mv bin/gocleaner bin/gocleaner-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.os == 'windows' && '.exe' || '' }}
       
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: docker-cleaner-${{ matrix.os }}-${{ matrix.arch }}
-          path: bin/docker-cleaner-*
+          name: gocleaner-${{ matrix.os }}-${{ matrix.arch }}
+          path: bin/gocleaner-*
           retention-days: 7

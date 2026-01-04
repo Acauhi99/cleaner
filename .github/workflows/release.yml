@@ -28,16 +28,16 @@ jobs:
       - name: Build binaries
         run: |
           # Linux
-          GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o bin/docker-cleaner-linux-amd64 ./cmd/docker-cleaner
-          GOOS=linux GOARCH=arm64 go build -ldflags="-s -w" -o bin/docker-cleaner-linux-arm64 ./cmd/docker-cleaner
+          GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o bin/gocleaner-linux-amd64 ./cmd/docker-cleaner
+          GOOS=linux GOARCH=arm64 go build -ldflags="-s -w" -o bin/gocleaner-linux-arm64 ./cmd/docker-cleaner
           
           # macOS
-          GOOS=darwin GOARCH=amd64 go build -ldflags="-s -w" -o bin/docker-cleaner-darwin-amd64 ./cmd/docker-cleaner
-          GOOS=darwin GOARCH=arm64 go build -ldflags="-s -w" -o bin/docker-cleaner-darwin-arm64 ./cmd/docker-cleaner
+          GOOS=darwin GOARCH=amd64 go build -ldflags="-s -w" -o bin/gocleaner-darwin-amd64 ./cmd/docker-cleaner
+          GOOS=darwin GOARCH=arm64 go build -ldflags="-s -w" -o bin/gocleaner-darwin-arm64 ./cmd/docker-cleaner
           
           # Windows
-          GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o bin/docker-cleaner-windows-amd64.exe ./cmd/docker-cleaner
-          GOOS=windows GOARCH=arm64 go build -ldflags="-s -w" -o bin/docker-cleaner-windows-arm64.exe ./cmd/docker-cleaner
+          GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o bin/gocleaner-windows-amd64.exe ./cmd/docker-cleaner
+          GOOS=windows GOARCH=arm64 go build -ldflags="-s -w" -o bin/gocleaner-windows-arm64.exe ./cmd/docker-cleaner
       
       - name: Generate checksums
         run: |
@@ -48,7 +48,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            bin/docker-cleaner-*
+            bin/gocleaner-*
             bin/checksums.txt
           generate_release_notes: true
           draft: false
