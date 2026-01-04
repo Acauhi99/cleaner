@@ -24,12 +24,11 @@ var (
 	olderThan    string
 	excludeList  []string
 	autoConfirm  bool
-	composeProject string
 	onlyResource string
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "docker-cleaner",
+	Use:   "gocleaner",
 	Short: "Docker Resource Scanner and Cleaner",
 	Long:  `Scan Docker resources and identify unused containers, images, volumes, and networks.`,
 	Run:   runScan,
@@ -48,7 +47,6 @@ func init() {
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.docker-cleaner.yaml)")
 	rootCmd.PersistentFlags().StringVarP(&format, "format", "f", "text", "output format (text|json)")
 	rootCmd.PersistentFlags().BoolVarP(&quiet, "quiet", "q", false, "suppress info messages")
-	rootCmd.PersistentFlags().StringVar(&composeProject, "compose-project", "", "filter by docker-compose project")
 	rootCmd.PersistentFlags().StringVar(&onlyResource, "only", "", "scan only specific resource (containers|images|volumes|networks)")
 
 	cleanCmd.Flags().BoolVar(&dryRun, "dry-run", false, "show what would be removed without actually removing")

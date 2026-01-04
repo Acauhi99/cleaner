@@ -3,37 +3,7 @@
 
 # Auto-clean settings
 auto_clean:
-  # Images settings
-  images:
-    dangling: true           # Clean dangling images
-    older_than: "30d"        # Clean images older than 30 days (e.g., "7d", "24h", "1h")
-    
-  # Containers settings
   containers:
-    stopped: true            # Clean stopped containers
-    older_than: "7d"         # Clean containers older than 7 days
-    exclude:                 # Patterns to exclude
+    exclude:
       - "important-*"
       - "*-backup"
-      
-  # Volumes settings (be careful!)
-  volumes:
-    unused: false            # Never auto-clean volumes (recommended)
-    exclude:
-      - "*-data"
-      - "postgres-*"
-      - "mysql-*"
-      
-  # Networks settings
-  networks:
-    unused: true             # Clean unused custom networks
-    exclude:
-      - "prod-*"
-
-# Output settings
-output:
-  format: "text"             # "text" or "json"
-  quiet: false               # Suppress info messages
-
-# Compose project filter (optional)
-# compose_project: "myapp"   # Only scan resources from this compose project

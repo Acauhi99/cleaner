@@ -1,92 +1,92 @@
 # Docker Cleaner
 
-CLI em Go para escanear e limpar recursos não utilizados do Docker.
+CLI tool in Go to scan and clean unused Docker resources.
 
-## O que é
+## What it does
 
-Docker Cleaner analisa containers, imagens, volumes e networks do Docker para identificar recursos não utilizados e permite removê-los de forma segura e interativa.
+Docker Cleaner analyzes Docker containers, images, volumes, and networks to identify unused resources and allows you to remove them safely and interactively.
 
-## Como funciona
+## How it works
 
-O scanner conecta-se ao Docker daemon via socket e:
-1. Lista todos os recursos (containers, imagens, volumes, networks)
-2. Identifica quais estão em uso através de referências cruzadas
-3. Classifica recursos não utilizados por nível de risco
-4. Permite remoção interativa com confirmações de segurança
+The scanner connects to the Docker daemon via socket and:
+1. Lists all resources (containers, images, volumes, networks)
+2. Identifies which ones are in use through cross-references
+3. Classifies unused resources by risk level
+4. Allows interactive removal with safety confirmations
 
-## Instalação
+## Installation
 
-### Requisitos
+### Requirements
 - Go 1.25+
-- Docker instalado e rodando
-- Linux, macOS ou WSL2
+- Docker installed and running
+- Linux, macOS or WSL2
 
-### Instalação automática
+### Automatic installation
 ```bash
 git clone <repository-url>
 cd docker-cleaner
 ./install.sh
 ```
 
-### Instalação manual
+### Manual installation
 ```bash
-go mod download
 make build
+sudo make install
 ```
 
-## Como usar
+## Usage
 
-### Escanear recursos
+### Scan resources
 ```bash
-./bin/docker-cleaner
+gocleaner
 ```
 
-### Limpeza interativa
+### Interactive cleanup
 ```bash
-./bin/docker-cleaner clean
+gocleaner clean
 ```
 
-### Opções úteis
+### Useful options
 ```bash
-# Simular sem executar
-./bin/docker-cleaner clean --dry-run
+# Simulate without executing
+gocleaner clean --dry-run
 
-# Filtrar por idade
-./bin/docker-cleaner clean --older-than 30d
+# Filter by age
+gocleaner clean --older-than 30d
 
-# Excluir padrões
-./bin/docker-cleaner clean --exclude "prod-*"
+# Exclude patterns
+gocleaner clean --exclude "prod-*"
 
-# Saída JSON
-./bin/docker-cleaner --format json
+# JSON output
+gocleaner --format json
 
-# Auto-confirmar (para scripts)
-./bin/docker-cleaner clean --yes
+# Auto-confirm (for scripts)
+gocleaner clean --yes
 ```
 
-### Flags disponíveis
+### Available flags
 
 **Global:**
-- `--format` - Formato de saída (text|json)
-- `--quiet` - Modo silencioso
-- `--only` - Escanear apenas um tipo (containers|images|volumes|networks)
+- `--format` - Output format (text|json)
+- `--quiet` - Silent mode
+- `--only` - Scan only one type (containers|images|volumes|networks)
 
 **Clean:**
-- `--dry-run` - Simular sem executar
-- `--older-than` - Filtrar por idade (ex: 30d, 24h)
-- `--exclude` - Padrões de exclusão
-- `--yes` - Auto-confirmar
+- `--dry-run` - Simulate without executing
+- `--older-than` - Filter by age (e.g., 30d, 24h)
+- `--exclude` - Exclusion patterns
+- `--yes` - Auto-confirm
 
-## Desenvolvimento
+## Development
 
 ```bash
-make build    # Compilar
-make test     # Rodar testes
-make lint     # Rodar linter
-make deps     # Atualizar dependências
-make help     # Ver todos os comandos
+make build    # Compile
+make test     # Run tests
+make lint     # Run linter
+make deps     # Update dependencies
+make help     # See all commands
 ```
 
-## Licença
+## License
 
 MIT

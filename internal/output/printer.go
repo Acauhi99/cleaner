@@ -88,7 +88,7 @@ func SafetyNotes() {
 
 func CleanupCommands() {
 	fmt.Println("\nNext Steps:")
-	fmt.Println("  ./docker-cleaner clean  # Start interactive cleanup")
+	fmt.Println("  gocleaner clean         # Start interactive cleanup")
 	fmt.Println("\nManual Commands:")
 	fmt.Println("  docker container prune  # Remove stopped containers")
 	fmt.Println("  docker image prune      # Remove dangling images (safest)")

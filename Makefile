@@ -1,6 +1,6 @@
 .PHONY: build clean install test run run-clean help lint deps
 
-BINARY_NAME=docker-cleaner
+BINARY_NAME=gocleaner
 BUILD_DIR=bin
 CMD_DIR=cmd/docker-cleaner
 
@@ -27,8 +27,12 @@ clean:
 	@go clean
 	@echo "✓ Cleaned"
 
-install: build
+install:
 	@echo "Installing..."
+	@if [ ! -f $(BUILD_DIR)/$(BINARY_NAME) ]; then \
+		echo "Error: Binary not found. Run 'make build' first."; \
+		exit 1; \
+	fi
 	@cp $(BUILD_DIR)/$(BINARY_NAME) /usr/local/bin/
 	@echo "✓ Installed to /usr/local/bin/$(BINARY_NAME)"
 

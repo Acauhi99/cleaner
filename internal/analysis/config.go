@@ -6,7 +6,6 @@ type CleanOptions struct {
 	DryRun      bool
 	OlderThan   time.Duration
 	ExcludeList []string
-	Labels      map[string]string
 	AutoConfirm bool
 }
 
